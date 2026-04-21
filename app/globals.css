@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'DM Serif Display', serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'DM Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: #080a14;
+  color: #e8eaf2;
+  min-height: 100vh;
+}
+
+@layer components {
+  .card {
+    @apply bg-surface-900 border border-surface-800 rounded-2xl p-6;
+  }
+
+  .btn-primary {
+    @apply bg-brand-500 hover:bg-brand-600 text-white font-medium px-5 py-2.5 rounded-xl
+           transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed
+           active:scale-95 text-sm;
+  }
+
+  .btn-secondary {
+    @apply bg-surface-800 hover:bg-surface-200/10 text-surface-200 font-medium px-5 py-2.5
+           rounded-xl border border-surface-800 transition-all duration-200
+           active:scale-95 text-sm;
+  }
+
+  .btn-danger {
+    @apply bg-red-500/10 hover:bg-red-500/20 text-red-400 font-medium px-4 py-2
+           rounded-xl border border-red-500/20 transition-all duration-200 text-sm;
+  }
+
+  .input {
+    @apply w-full bg-surface-800 border border-surface-200/10 rounded-xl px-4 py-2.5
+           text-surface-0 placeholder-surface-200/30 text-sm
+           focus:outline-none focus:border-brand-500/60 focus:ring-1 focus:ring-brand-500/30
+           transition-all duration-200;
+  }
+
+  .label {
+    @apply text-xs font-medium text-surface-200/60 uppercase tracking-wider mb-1.5 block;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full;
+  }
+
+  .badge-green  { @apply badge bg-emerald-500/15 text-emerald-400; }
+  .badge-yellow { @apply badge bg-amber-500/15 text-amber-400; }
+  .badge-red    { @apply badge bg-red-500/15 text-red-400; }
+  .badge-blue   { @apply badge bg-brand-500/15 text-brand-400; }
+}
