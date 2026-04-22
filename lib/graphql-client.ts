@@ -1,6 +1,6 @@
 import { GraphQLClient } from "graphql-request"
 
-const ENDPOINT = "http://development.eba-4jk3b9h2.us-west-2.elasticbeanstalk.com/graphql"
+const ENDPOINT = "https://development.eba-4jk3b9h2.us-west-2.elasticbeanstalk.com/graphql"
 
 export function getClient(token?: string) {
   return new GraphQLClient(ENDPOINT, {
